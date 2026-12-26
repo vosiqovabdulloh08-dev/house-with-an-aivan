@@ -2,6 +2,8 @@
 
 A two-storey house with a garden in Tashkent that you can walk through in the browser. An *aivan* is a shaded porch on carved wooden columns, a traditional part of Uzbek homes.
 
+Directed and made by Abdulloh.
+
 **[Open the house](https://vosiqovabdulloh08-dev.github.io/house-with-an-aivan/)** (about 40 MB, so the first load takes a moment)
 
 ![The house from outside](preview/outside.jpg)

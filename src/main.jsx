@@ -36,6 +36,7 @@ function App() {
       <SplitText text="House with an aivan" tag="h1" splitType="words" effect="blur" trigger="load" delay={140} duration={1.1} textAlign="left" />
       <p>Tashkent. Two floors, a pool, a vineyard and a garden with a bench around the plane tree.</p>
       {house ? <div className="row"><button className="go" onClick={() => open('walk')}>Walk in</button><button className="go ghost" onClick={() => open('out')}>View from outside</button></div> : <button className="go" disabled>{`Loading ${Math.round(load * 100)}%`}</button>}
+      <small className="by">Directed and made by Abdulloh</small>
     </div>
     <div className="labels" ref={box} aria-hidden="true" hidden={!orbit} />
     <div className={'sheet' + (tab === 'plan' ? ' on' : '')} inert={tab !== 'plan'}>
