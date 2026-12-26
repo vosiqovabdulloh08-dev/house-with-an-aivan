@@ -1,0 +1,25 @@
+{
+  "name": "house-with-an-aivan",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "test": "node src/walk.test.mjs"
+  },
+  "dependencies": {
+    "@fontsource/golos-text": "^6.0.0",
+    "@fontsource/prata": "^6.0.0",
+    "@gsap/react": "^2.1.2",
+    "gsap": "^3.15.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@gltf-transform/cli": "^4.5.1",
+    "@vitejs/plugin-react": "^6.4.0",
+    "vite": "^8.4.6"
+  }
+}

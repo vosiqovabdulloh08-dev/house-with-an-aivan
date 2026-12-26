@@ -1,0 +1,11 @@
+// Текстуры, модели и небо для дома: Poly Haven, CC0. node blender/fetch.mjs <короткая папка для моделей>
+import fs from 'node:fs/promises'; import path from 'node:path';
+const tex = new URL('./assets/tex/', import.meta.url), M = process.argv[2];
+const get = async u => { const r = await fetch(u, { headers: { 'User-Agent': 'asset-fetch/1.0' } }); if (!r.ok) throw new Error(r.status + ' ' + u); return r; };
+const save = async (u, f) => { try { await fs.access(f); } catch { await fs.mkdir(path.dirname(f), { recursive: true }); await fs.writeFile(f, Buffer.from(await (await get(u)).arrayBuffer())); } };
+const files = id => get('https://api.polyhaven.com/files/' + id).then(r => r.json());
+const T = ['yellow_brick', 'herringbone_brick_02', 'rectangular_paving', 'sparse_grass', 'leafy_grass', 'stone_tile_wall', 'clean_asphalt', 'bark_platanus', 'bark_willow', 'clay_roof_tiles_02', 'grey_roof_01'];
+const jobs = [...T.map(async id => { const f = await files(id); await Promise.all([['Diffuse', 'diff'], ['nor_gl', 'nor']].map(([k, n]) => save(f[k]['2k'].jpg.url, new URL(`${id}_${n}.jpg`, tex).pathname.slice(1).replaceAll('%20', ' ')))); return id; }),
+  ...['island_tree_02', 'tree_small_02', 'shrub_03', 'shrub_04', 'periwinkle_plant', 'grass_medium_01', 'covered_car', 'Sofa_01', 'ArmChair_01', 'modern_coffee_table_01', 'modern_wooden_cabinet', 'throw_pillows_01', 'dining_chair_02', 'bar_chair_round_01', 'modern_ceiling_lamp_01', 'lantern_chandelier_01', 'Chandelier_03', 'ornate_mirror_01', 'fancy_picture_frame_02', 'sofa_02', 'mid_century_lounge_chair', 'desk_lamp_arm_01', 'wooden_bookshelf_worn', 'tea_set_01', 'GothicBed_01', 'ClassicNightstand_01', 'drawer_cabinet', 'outdoor_table_chair_set_01', 'potted_plant_04', 'wooden_bowl_01', 'Ottoman_01', 'street_lamp_01', 'book_encyclopedia_set_01', 'mantel_clock_01', 'side_table_01'].map(async id => { const g = (await files(id)).gltf['1k'].gltf; await Promise.all([[`${id}.gltf`, g.url], ...Object.entries(g.include).map(([k, v]) => [k, v.url])].map(([k, u]) => save(u, `${M}/${id}/${k}`))); return id; }),
+  (async () => { await save((await files('kloofendal_43d_clear_puresky')).hdri['4k'].hdr.url, `${M}/day.hdr`); return 'sky'; })()];
+for (const r of await Promise.allSettled(jobs)) console.log(r.status, r.value ?? r.reason.message);

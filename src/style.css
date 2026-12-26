@@ -1,0 +1,44 @@
+:root{--ink:#1b2f63;--soft:#4d5b80;--tile:#1f7f8c;--paper:#f6efe1;--sand:#e3dccd;--brick:#a5522d}
+*{box-sizing:border-box;margin:0}[hidden]{display:none!important}
+html,body{height:100%;overflow:hidden;background:var(--sand);color:var(--ink);font:400 16px/1.45 'Golos Text',system-ui,sans-serif}
+#view{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline:none}#view:active{cursor:grabbing}
+#ui{position:fixed;inset:0;pointer-events:none}
+button{pointer-events:auto;font:500 1rem 'Golos Text',system-ui,sans-serif;color:var(--ink);background:none;border:0;cursor:pointer;min-height:44px}
+button:focus-visible{outline:3px solid var(--tile);outline-offset:2px}
+.intro{position:absolute;inset:0;display:flex;flex-direction:column;align-items:flex-start;padding:clamp(1.25rem,5vw,4rem);padding-top:clamp(1.5rem,6vh,4rem);background:linear-gradient(rgb(246 239 225/.9),rgb(246 239 225/.35) 34%,transparent 52%);transition:opacity .7s,visibility .7s}
+.intro.off{opacity:0;visibility:hidden}
+.intro h1{font:400 clamp(2.5rem,7vw,5.6rem)/1.05 Prata,serif;text-wrap:balance;margin-bottom:.7rem}
+.intro p{max-width:36ch;font-size:1.1rem;margin-bottom:1.4rem}
+.go{background:var(--ink);color:var(--paper);padding:.85rem 1.6rem;border-radius:4px;transition:background .2s}.go:hover:not(:disabled){background:var(--tile)}
+.go:disabled{background:var(--soft);cursor:progress;font-variant-numeric:tabular-nums}
+.go.ghost{background:rgb(246 239 225/.92);color:var(--ink)}.go.ghost:hover{background:var(--sand)}
+#view.hot{cursor:pointer}
+.where{position:absolute;left:calc(1rem + env(safe-area-inset-left));top:calc(1rem + env(safe-area-inset-top));display:flex;align-items:center;gap:.9rem;padding:.35rem .5rem .35rem 1rem;background:rgb(246 239 225/.9);border-radius:6px;font-size:.95rem}
+.where strong{font:400 1.15rem Prata,serif}.where select{pointer-events:auto;font:500 .95rem 'Golos Text',sans-serif;color:var(--ink);background:var(--paper);border:1px solid var(--soft);border-radius:4px;min-height:40px;padding:0 .5rem}.where select:focus-visible{outline:3px solid var(--tile)}
+.stick{pointer-events:auto;touch-action:none;position:absolute;left:1.2rem;bottom:calc(8.6rem + env(safe-area-inset-bottom));width:112px;height:112px;border-radius:50%;background:rgb(246 239 225/.35);border:2px solid rgb(246 239 225/.7)}.stick i{position:absolute;left:31px;top:31px;width:46px;height:46px;border-radius:50%;background:var(--paper)}
+.labels{position:absolute;inset:0;overflow:hidden}
+.labels span{position:absolute;left:0;top:0;padding:.15rem .5rem;background:rgb(246 239 225/.9);border-radius:3px;font-size:.82rem;font-weight:500;white-space:nowrap}
+.bar{position:absolute;inset:auto 0 calc(1.1rem + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:.7rem;padding:0 .6rem}
+.bar p{padding:.3rem .8rem;border-radius:4px;background:rgb(246 239 225/.88);font-size:.95rem;text-align:center;text-wrap:balance;transition:opacity .5s}.bar p.gone{opacity:0}
+.row{display:flex;gap:.5rem;max-width:100%}
+.tabs{display:flex;background:var(--paper);border-radius:6px;padding:4px;box-shadow:0 6px 24px rgb(40 25 15/.28)}
+.tabs button{padding:0 1.05rem;border-radius:4px;white-space:nowrap}.tabs button:hover{background:var(--sand)}
+[aria-pressed=true],.tabs [aria-pressed=true]:hover{background:var(--ink)!important;color:var(--paper)!important}
+.turn{width:52px;display:grid;place-items:center;background:var(--paper);border-radius:6px;box-shadow:0 6px 24px rgb(40 25 15/.28)}.turn:hover{background:var(--sand)}
+.turn svg{width:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.sheet{position:absolute;inset:0;background:var(--paper);display:flex;flex-direction:column;align-items:center;gap:.4rem;padding:1rem 1rem calc(5.2rem + env(safe-area-inset-bottom));opacity:0;visibility:hidden;transition:opacity .6s,visibility .6s}
+.sheet.on{opacity:1;visibility:visible;pointer-events:auto;transition-delay:.9s}
+.sheets{display:flex;gap:.4rem}.sheets button{padding:.35rem 1rem;border-radius:4px;line-height:1.25}.sheets button:hover{background:var(--sand)}.sheets small{display:block;font-weight:400;font-size:.78rem;opacity:.85}
+.paper{flex:1;min-height:0;width:100%;display:grid;place-items:center}.paper svg{width:100%;height:100%}
+.note a{color:inherit}
+.note{font-size:.85rem;color:var(--soft);text-align:center}
+.paper text{fill:var(--ink);text-anchor:middle;font-family:'Golos Text',sans-serif}.paper .room{font-weight:500;paint-order:stroke;stroke:var(--paper);stroke-width:.12}.paper .area{font-weight:400;fill:var(--brick)}
+.paper svg *{vector-effect:none}.wall{fill:var(--ink)}.glass rect{fill:var(--paper);stroke:var(--tile);stroke-width:.035}.door{fill:none;stroke:var(--brick);stroke-width:.045}
+.thin{fill:none;stroke:var(--ink);stroke-width:.03}.thin rect,.thin line{fill:none;stroke:var(--ink);stroke-width:.03}.thin text{stroke:none}.arrow{fill:none;stroke:var(--brick);stroke-width:.04}
+.deck{fill:#eadcc0;stroke:var(--ink);stroke-width:.04}.dim line{stroke:var(--soft);stroke-width:.025}.dim .tick{stroke:var(--ink);stroke-width:.06}.dim text{fill:var(--soft)}
+.north circle{fill:none;stroke:var(--ink);stroke-width:.04}.north path{fill:var(--ink)}
+.lawn{fill:#dbe3c3}.road{fill:#cfc9bf}.pool{fill:#9fd3d6;stroke:var(--tile);stroke-width:.06}.path{fill:#efe2c9;stroke:#b9a47f;stroke-width:.03}.house{fill:#fff9ec;stroke:var(--ink);stroke-width:.4;stroke-linejoin:miter}
+.tree circle{fill:rgb(110 145 70/.22);stroke:#5d7a3a;stroke-width:.05}.tree line{stroke:#5d7a3a;stroke-width:.025}.tree .dot{fill:#5d7a3a}.benchline{fill:none;stroke:var(--brick);stroke-width:.42}.lead{stroke:var(--ink);stroke-width:.04;fill:none}
+.err{position:absolute;inset:0;display:grid;place-items:center;padding:2rem;text-align:center;background:var(--sand)}
+@media (max-width:640px){.turn{display:none}.tabs button{padding:0 .5rem;font-size:.88rem}.labels span{font-size:.68rem;line-height:1.15;padding:.1rem .3rem;white-space:normal;width:min-content;text-align:center}.sheets button{padding:.35rem .6rem;font-size:.95rem}.sheets small{font-size:.7rem}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
