@@ -7,6 +7,13 @@ def attr(me): c = me.color_attributes.get('Color') or me.color_attributes.new('C
 def vbake(o, spp): sel(o); attr(o.data); sc.cycles.samples = max(4, int(spp*Q)); bpy.ops.object.bake(type='DIFFUSE', target='VERTEX_COLORS', pass_filter={'DIRECT', 'INDIRECT'})
 def get(me): c = me.color_attributes['Color']; a = np.empty(len(c.data)*4, np.float32); c.data.foreach_get('color', a); return a.reshape(-1, 4)
 def put(me, a): a[:, 3] = 1; me.color_attributes['Color'].data.foreach_set('color', a.astype(np.float32).ravel())
+def canvas(me, a):      # углы холста спрятаны под рамой и выходят чёрными: берём свет с лицевой стороны рамы рядом
+    names = [m.name for m in me.materials]; co = np.array([v.co for v in me.vertices]) if any(n.endswith('_canvas') for n in names) else None
+    for p in me.polygons:
+        n = names[p.material_index]
+        if not n.endswith('_canvas'): continue
+        fr = np.array(sorted({v for q in me.polygons if names[q.material_index] == n[:-7] for v in q.vertices})); fr = fr[np.linalg.norm(co[fr]-np.array(p.center), axis=1) < .7]; L = np.percentile(a[fr, :3], 75, axis=0); print('CANVAS OK', me.name, len(fr), L.round(3), flush=True)
+        a[list(p.vertices), :3] = L
 if 'v' in PART:
     t = time.time(); probe = D.materials.new('probe'); probe.use_nodes = True
     far = {}
@@ -14,7 +21,7 @@ if 'v' in PART:
         me = o.data; leaf = me.materials[0].name in ('leaves', 'vine')
         if me.name in far: continue
         far[me.name] = 1
-        if not leaf: vbake(o, 160 if o.name[0] == 'P' else 48); a = get(me); a[:, :3] = enc(np.maximum(a[:, :3], .02)); put(me, a); continue
+        if not leaf: vbake(o, 160 if o.name[0] == 'P' else 48); a = get(me); canvas(me, a); a[:, :3] = enc(np.maximum(a[:, :3], .02)); put(me, a); continue
         # лист прозрачный, поэтому меряем свет маленькой площадкой перед каждой карточкой и смешиваем обе её стороны (лист просвечивает)
         n = len(me.polygons); c = np.empty(n*3, np.float32); me.polygons.foreach_get('center', c); c = c.reshape(-1, 3); nr = np.empty(len(me.corner_normals)*3, np.float32); me.corner_normals.foreach_get('vector', nr); nr = nr.reshape(-1, 4, 3).mean(1); nr /= np.linalg.norm(nr, axis=1, keepdims=True)
         res = []
